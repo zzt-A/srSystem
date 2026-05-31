@@ -1,0 +1,40 @@
+### 会员注册接口测试
+POST http://localhost:8080/nls/web/member/register
+Content-Type: application/json
+
+{
+  "mobile": "10800138010",
+  "password": "123456",
+  "code": "464709"
+}
+###
+POST http://localhost:8080/nls/web/member/login
+Content-Type: application/json
+
+{
+  "mobile": "10800138063",
+  "password": "73efadb287dada1b5255cebda14ed2cf",
+  "imageCode": "6y25",
+  "imageCodeToken": "1234"
+}
+
+> {%
+    // 打印完整响应体
+    client.log(JSON.stringify(response.body));
+    // 打印响应中的 token
+    client.log(JSON.stringify(response.body.content.token));
+    // 将 token 存入全局变量，后续接口可以直接用 {{token}} 引用
+    client.global.set("token", response.body.content.token);
+%}
+
+### 心跳接口测试（需先登录获取token）
+GET http://localhost:8080/nls/web/member/heart
+Content-Type: application/json
+Authorization: {{token}}
+
+### 大屏在线人数统计
+GET http://localhost:8080/nls/admin/report/query-statistic
+Content-Type: application/json
+###
+GET http://localhost:8080/nls/admin/report/query-statistic
+Content-Type: application/json

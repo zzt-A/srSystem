@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jiawa.nls.business.mapper.cust.ReportMapperCust">
+
+    <!-- 最近1分钟内有心跳的数量 -->
+    <select id="queryOnlineCount" resultType="int">
+        select count(1) from member_login_log where TIME_TO_SEC(TIMEDIFF(now(), `last_heart_time` )) <![CDATA[<=]]> 60
+    </select>
+
+    <!-- 注册人数 -->
+    <select id="queryRegisterCount" resultType="int">
+        select count(1) from member
+    </select>
+
+    <!-- 语音识别数 -->
+    <select id="queryFiletransCount" resultType="int">
+        select count(1) from filetrans
+    </select>
+
+    <!-- 语音识别时长，秒 -->
+    <select id="queryFiletransSecond" resultType="int">
+        select sum(second) from filetrans
+    </select>
+
+    <!-- 订单数 -->
+    <select id="queryOrderCount" resultType="int">
+        select count(1) from order_info where status = 'S'
+    </select>
+
+    <!-- 订单金额 -->
+    <select id="queryOrderAmount" resultType="java.math.BigDecimal">
+        select sum(amount) from order_info where status = 'S'
+    </select>
+
+    <!-- 近30天注册人数 -->
+    <select id="query30RegisterCount" resultType="com.jiawa.nls.business.resp.StatisticDateResp">
+        select date_format(created_at,'%m-%d') as `date`, count(1) as num
+        from member
+        where date_sub(curdate(), interval 29 day) <![CDATA[<=]]> created_at
+        group by date_format(created_at,'%m-%d')
+    </select>
+
+    <!-- 近30天语音识别数 -->
+    <select id="query30FiletransCount" resultType="com.jiawa.nls.business.resp.StatisticDateResp">
+        select date_format(created_at,'%m-%d') as `date`, count(1) as num
+        from filetrans
+        where date_sub(curdate(), interval 29 day) <![CDATA[<=]]> created_at and pay_status = 'S'
+        group by date_format(created_at,'%m-%d')
+    </select>
+
+    <!-- 近30天语音识别时长，秒 -->
+    <select id="query30FiletransSecond" resultType="com.jiawa.nls.business.resp.StatisticDateResp">
+        select date_format(created_at,'%m-%d') as `date`, sum(second) as num
+        from filetrans
+        where date_sub(curdate(), interval 29 day) <![CDATA[<=]]> created_at and pay_status = 'S'
+        group by date_format(created_at,'%m-%d')
+    </select>
+
+    <!-- 近30天订单数 -->
+    <select id="query30OrderCount" resultType="com.jiawa.nls.business.resp.StatisticDateResp">
+        select date_format(order_at,'%m-%d') as `date`, count(1) as num
+        from order_info
+        where date_sub(curdate(), interval 29 day) <![CDATA[<=]]> order_at
+          and status = 'S'
+        group by date_format(order_at,'%m-%d')
+    </select>
+
+    <!-- 近30天订单金额 -->
+    <select id="query30OrderAmount" resultType="com.jiawa.nls.business.resp.StatisticDateResp">
+        select date_format(order_at,'%m-%d') as `date`, sum(amount) as num
+        from order_info
+        where date_sub(curdate(), interval 29 day) <![CDATA[<=]]> order_at
+          and status = 'S'
+        group by date_format(order_at,'%m-%d')
+    </select>
+
+</mapper>

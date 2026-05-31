@@ -1,0 +1,13 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://codeup.aliyun.com/69b10b5c2baf901da4b6da2e/srSystem1.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[remote "github"]
+	url = https://github.com/zzt-A/srSystem.git
+	fetch = +refs/heads/*:refs/remotes/github/*

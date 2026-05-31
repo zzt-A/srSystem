@@ -1,0 +1,2 @@
+GET http://localhost:8080/nls/web/kaptcha/image-code/1234
+Accept: application/json

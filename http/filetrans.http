@@ -1,0 +1,60 @@
+====================================================
+语音识别相关接口测试
+====================================================
+
+### 1. 支付接口
+POST http://localhost:8080/nls/web/filetrans/pay
+Content-Type: application/json
+token: {{token}}
+
+{
+  "memberId": "1",
+  "name": "test-video.mp4",
+  "amount": 0.01,
+  "audio": "https://your-audio-url.mp3",
+  "fileSign": "123456789012345678",
+  "lang": "YjJd0EB68lsIPSuY",
+  "vod": "your-vod-id",
+  "channel": "A"
+}
+
+###
+
+### 2. 查询识别记录
+GET http://localhost:8080/nls/web/filetrans/query?page=1&size=10
+Content-Type: application/json
+token: {{token}}
+
+###
+
+### 3. 查询字幕 ⭐ 11-3 (注意是 /subtitle/query 不是 /filetrans-subtitle/query)
+GET http://localhost:8080/nls/web/filetrans/subtitle/query?page=1&size=5&filetransId=22054533998730293248
+Content-Type: application/json
+token: {{token}}
+
+###
+
+### 4. 生成SRT并上传VOD ⭐ 11-4 & 11-5
+POST http://localhost:8080/nls/web/filetrans/gen-text
+Content-Type: application/json
+token: {{token}}
+
+{
+  "filetransId": 22054533998730293248
+}
+
+###
+
+### 5. 手动触发回调（调试用）
+POST http://localhost:8080/nls/web/filetrans/manual-callback
+Content-Type: application/json
+token: {{token}}
+
+{
+  "TaskId": "your-task-id",
+  "StatusCode": 21050000,
+  "StatusText": "SUCCESS",
+  "Result": {"Sentences": [{"Text":"测试","BeginTime":1000,"EndTime":4000}]}
+}
+
+###

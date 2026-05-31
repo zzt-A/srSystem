@@ -1,0 +1,29 @@
+package com.jiawa.nls.business.req;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+/**
+ * 会员注册请求参数
+ */
+@Data
+public class MemberRegisterReq {
+
+    /**
+     * 手机号
+     */
+    @NotBlank(message = "【手机号】不能为空")
+    private String mobile;
+
+    /**
+     * 密码
+     */
+    @NotBlank(message = "【密码】不能为空")
+    private String password;
+
+    /**
+     * 验证码
+     */
+    @NotBlank(message = "【验证码】不能为空")
+    private String code;
+}

@@ -1,0 +1,14 @@
+### 获取上传凭证
+POST http://localhost:8080/nls/web/vod/get-upload-auth
+Content-Type: application/json
+token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJuYmYiOjE3NzYyNDcxMDgsIm5hbWUiOiIxMDgqKioqODA2MyIsImV4cCI6MTc3NjMzMzUwOCwiaWF0IjoxNzc2MjQ3MTA4fQ.KaOa9FISW9zs3GHnyVK5i8Totto8dLELX-Zkezq_nmw
+
+{
+  "name": "test123.mp4",
+  "key": "123456789012345678"
+}
+
+### 计算金额
+GET http://localhost:8080/nls/web/vod/cal-amount/10dc6f003e2c71f1a8795107e0c90102
+Content-Type: application/json
+token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJuYmYiOjE3NzczNjIzMTMsIm5hbWUiOiIxMDgqKioqODA2MyIsImlkIjoyMDQzOTQ0MTA1MjI2MDM1MjAwLCJleHAiOjE3Nzc0NDg3MTMsImlhdCI6MTc3NzM2MjMxM30.mLSWygVAWix8_ddYnVLC4dg-3R8I10vat03PWG2sCwM
