@@ -12,3 +12,7 @@ Accept: application/json
 GET http://localhost:8080/nls/query
 Accept:application/json
 
+###
+GET http://localhost:8080/nls/hello-nacos
+Content-Type: application/json
+

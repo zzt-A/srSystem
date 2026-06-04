@@ -3,6 +3,9 @@
     <a-button type="primary" @click="selectFile" size="large">
       <span><UploadOutlined />选择音频</span>
     </a-button>
+    <a-button type="primary" @click="selectDemoFile" :loading="uploadLoading">
+      没有音频？使用示例音频
+    </a-button>
     <input type="file"
            style="display: none"
            ref="fileUploadCom" accept=".mp3,.wav,.mp4"
@@ -45,11 +48,14 @@ import axios from 'axios';
 import TheAlipay  from "../../components/the-alipay.vue";
 import { UploadOutlined } from '@ant-design/icons-vue';
 
+let emit=defineEmits(["after-pay","afterPay"]);
+
 const FILETRANS_LANG_ARRAY = ref(window.FILETRANS_LANG_ARRAY);
 // -------------- 上传文件 ---------------
 let uploadAuth;
 let uploadAddress;
 let videoId;
+const uploadLoading = ref(false);
 let filetrans = ref();
 filetrans.value = {
   name: "",
@@ -109,6 +115,7 @@ const theAlipayCom = ref();
 const payInfo = ref({});
 const handleAfterPay = () => {
   open.value=false;
+  emit("after-pay");
 }
 
 const init = () => {
@@ -200,6 +207,33 @@ const pay = () => {
 const selectFile = () => {
   fileUploadCom.value.value = "";
   fileUploadCom.value.click();
+};
+
+// ------------- 选择示例文件 --------------
+const selectDemoFile = () => {
+  uploadLoading.value = true;
+  axios.get('/nls/web/vod/upload-demo').then((response)=>{
+    uploadLoading.value = false;
+    let resp = response.data;
+    if (resp.success) {
+      let demo = resp.content;
+      filetrans.value = {
+        name: demo.name,
+        percent: 100,
+        amount: demo.amount,
+        lang: demo.lang,
+        fileSign: demo.key,
+        audio: demo.audio,
+        vod: demo.vid,
+        channel: 'A'
+      };
+    } else {
+      notification['error']({
+        message: '系统提示',
+        description: "示例文件上传失败",
+      });
+    }
+  })
 };
 
 const uploadFile = () => {

@@ -23,7 +23,7 @@ public class JwtUtil {
 
     public static String createLoginToken(Map<String, Object> map) {
         LOG.info("准备生成登录token，map：{}", map);
-        return createToken(map, 24 * 60);
+        return createToken(map, 1);
     }
 
     public static String createToken(Map<String, Object> map, Integer expMinutes) {

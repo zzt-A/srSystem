@@ -1,6 +1,7 @@
 package com.jiawa.nls.business.service;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
@@ -8,6 +9,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.aliyuncs.CommonResponse;
 import com.aliyuncs.vod.model.v20170321.GetMezzanineInfoResponse;
 import com.aliyuncs.vod.model.v20170321.GetVideoInfoResponse;
+import com.aliyuncs.vod.model.v20170321.SearchMediaResponse;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.jiawa.nls.business.context.LoginMemberContext;
@@ -33,6 +35,8 @@ import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import java.util.Date;
 import java.util.List;
+
+import com.alibaba.nacos.client.naming.utils.CollectionUtils;
 
 @Service
 @Slf4j
@@ -223,6 +227,33 @@ public class FiletransService {
         pageResp.setList(respList);
 
         return pageResp;
+    }
+
+    /*
+    no usages  new
+     */
+    public void deleteVodJob() {
+        try {
+            Date date = new Date();
+            Date start = DateUtil.offsetDay(date, -30);
+            String startStr = DateUtil.format(start, "yyyy-MM-dd") + "T00:00:00Z";
+            Date end = DateUtil.offsetDay(date, -15);
+            String endStr = DateUtil.format(end, "yyyy-MM-dd") + "T00:00:00Z";
+            log.info("删除过期VOD，查询列表日期范围：" + startStr + ", " + endStr);
+            SearchMediaResponse searchMediaResponse = VodUtil.searchByCreationTime(startStr, endStr);
+            List<SearchMediaResponse.Media> mediaList = searchMediaResponse.getMediaList();
+            if (!CollectionUtils.isEmpty(mediaList)) {
+                for (SearchMediaResponse.Media media : mediaList) {
+                    try {
+                        VodUtil.deleteVideo(media.getMediaId());
+                    } catch (Exception e) {
+                        log.error("删除过期VOD异常：" + media.getMediaId(), e);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            log.error("删除期VOD异常", e);
+        }
     }
 
 }

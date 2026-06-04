@@ -1,6 +1,5 @@
 <template>
   <h1>欢迎使用小语智能语音</h1>
-  <pre>{{statistic}}</pre>
 
 <a-card>
   <a-row :gutter="[0, 20]">
